@@ -125,12 +125,15 @@
     .tip-qr-hint { margin: 0 0 4px; color: #e2d3ab; font-size: 12px; letter-spacing: .12em; line-height: 1.9; }
     .tip-qr-hint span { color: #9fae9c; font-size: 11px; letter-spacing: .08em; }
     .tip-entry {
-      position: absolute; z-index: 11; right: clamp(20px, 4.4vw, 72px); bottom: clamp(16px, 3.2vh, 34px);
-      width: 40px; height: 40px; display: grid; place-items: center;
-      color: #dfd0ab73; border: 0; background: transparent; cursor: pointer;
-      transition: color .25s, transform .25s;
+      position: absolute; z-index: 11; left: clamp(20px, 4.4vw, 72px); top: clamp(18px, 3.6vh, 38px);
+      min-height: 46px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px;
+      color: #e8d6acb8; border: 1px solid #e8cd8f4a; border-radius: 24px;
+      background: #0c211a80; backdrop-filter: blur(6px);
+      font-size: 12px; letter-spacing: .14em; cursor: pointer;
+      transition: color .25s, border-color .25s, background-color .25s, transform .25s;
     }
-    .tip-entry .icon { width: 17px; height: 17px; }
+    .tip-entry .icon { width: 20px; height: 20px; color: var(--gold); }
+    .tip-entry:hover { color: #fff0c7; border-color: #e8cd8fa8; background: #e8cd8f1f; }
     .tip-card {
       position: fixed; width: min(calc(100% - 36px), 420px); max-height: calc(100% - 36px); margin: auto;
       border: 1px solid #d8b87d80; border-radius: 12px;
@@ -223,10 +226,11 @@
       .hud-bottom { bottom: 18px; }
       .controls { gap: 0; }
       .control { width: 38px; }
+      .tip-entry { left: 18px; top: 18px; }
     }
     @media (max-width: 420px) {
       .control { width: 36px; }
-      .tip-entry { right: 18px; bottom: 16px; }
+      .tip-entry { left: 18px; top: 18px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
@@ -362,7 +366,7 @@
       </header>
 
       <footer class="hud-bottom"><time datetime="12-24">12.24</time></footer>
-      <button class="tip-entry" id="tip-open" type="button" aria-label="请作者吃苹果" title="请作者吃苹果" aria-haspopup="dialog" aria-controls="tip-card"><svg class="icon" aria-hidden="true"><use href="#icon-apple"/></svg></button>
+      <button class="tip-entry" id="tip-open" type="button" aria-label="请作者吃苹果" title="请作者吃苹果" aria-haspopup="dialog" aria-controls="tip-card"><svg class="icon" aria-hidden="true"><use href="#icon-apple"/></svg>打赏</button>
     </div>
 
     <button class="enter" id="enter" type="button" aria-label="轻触屏幕，点亮这一夜">
@@ -371,15 +375,15 @@
     </button>
   </main>
 
-  <dialog class="tip-card" id="tip-card" data-method="alipay" aria-labelledby="tip-title">
+  <dialog class="tip-card" id="tip-card" data-method="wechat" aria-labelledby="tip-title">
     <form method="dialog">
       <button class="tip-close" type="submit" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
       <span class="tip-emblem" aria-hidden="true"><svg class="icon"><use href="#icon-apple"/></svg></span>
       <p class="tip-kicker" lang="en">A LITTLE THANK YOU</p>
       <h2 id="tip-title">请作者吃苹果</h2>
       <div class="tip-tabs" role="group" aria-label="选择支付方式">
-        <button type="button" data-method="alipay" aria-pressed="true">支付宝</button>
-        <button type="button" data-method="wechat" aria-pressed="false">微信</button>
+        <button type="button" data-method="wechat" aria-pressed="true">微信</button>
+        <button type="button" data-method="alipay" aria-pressed="false">支付宝</button>
       </div>
       <div class="tip-pane tip-alipay">
       <p class="tip-copy">如果这一夜的光还不错，<br>可以请作者吃个苹果。</p>

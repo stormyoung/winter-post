@@ -76,6 +76,29 @@
     }
     @keyframes drift { from { transform: translateX(0); } to { transform: translateX(calc(-100vw - 120%)); } }
     .barrage[data-off='true'] .wish { animation-play-state: paused; }
+    .starfield { position: absolute; inset: 0; z-index: 7; overflow: hidden; pointer-events: none; }
+    .starfield span {
+      position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s);
+      background: #ffe8ae;
+      clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+      filter: drop-shadow(0 0 5px #ffd98c);
+      opacity: 0;
+      animation: twinkle var(--d) var(--delay) ease-in-out both;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0; transform: scale(.35) rotate(0deg); }
+      20% { opacity: var(--a); transform: scale(1.15) rotate(45deg); }
+      58% { opacity: calc(var(--a) * .5); transform: scale(.85) rotate(85deg); }
+      100% { opacity: 0; transform: scale(.45) rotate(130deg); }
+    }
+    .gift-float { transform-box: fill-box; transform-origin: center; }
+    #presents.scatter .gift-float { animation: gift-scatter 1.4s var(--delay) cubic-bezier(.2,.85,.3,1) both; }
+    @keyframes gift-scatter {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      26% { transform: translate(var(--sx), var(--sy)) rotate(var(--sr)); }
+      62% { transform: translate(calc(var(--sx) * -.3), calc(var(--sy) * -.35)) rotate(calc(var(--sr) * -.4)); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
     .hud { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
     .hud > * { pointer-events: auto; }
     .hud-top, .hud-bottom {
@@ -147,7 +170,7 @@
       .stage[data-phase='lit'] .bulb { opacity: 1; }
       .flake { opacity: var(--alpha); transform: translateY(var(--rest)); }
       .enter .icon { opacity: 1; }
-      .wish { display: none; }
+      .wish, .starfield span { display: none; }
       button:active, .control:hover { transform: none; }
     }
   </style>
@@ -257,6 +280,7 @@
     <div class="grain" aria-hidden="true"></div>
     <div class="vignette" aria-hidden="true"></div>
     <div class="barrage" id="barrage" data-off="false" aria-hidden="true"></div>
+    <div class="starfield" id="starfield" aria-hidden="true"></div>
 
     <div class="hud">
       <header class="hud-top">
@@ -639,13 +663,18 @@
         [170, 482, 'brown', -7], [490, 470, 'lamer', 8], [286, 238, 'skii', 5],
         [372, 190, 'midnight', -5], [338, 330, 'hr', 6]
       ];
-      byId('presents').replaceChildren(
+      const giftItems = [
         ...charms.map((charm) => renderBrandCharm(...charm)),
         renderLaMer(228, 532),
         renderGift(315, 532, 56, 34, 12, 'cranberry', 7),
         renderGift(374, 540, 44, 26, 9, 'gold', 6),
         renderGift(420, 528, 48, 38, 10, 'midnight', 6)
-      );
+      ];
+      byId('presents').replaceChildren(...giftItems.map((item) => {
+        const holder = svg('g', { class: 'gift-float' });
+        holder.append(item);
+        return holder;
+      }));
       byId('companions').append(renderSnowman(), renderSanta());
       const layers = [
         ['snow-far', 26, 4, 7, 13, 30, .16, .44],
@@ -713,12 +742,12 @@
       const count = Math.round(46 * power);
       for (let i = 0; i < count; i++) {
         const angle = (i / count) * Math.PI * 2 + Math.random() * .22;
-        const speed = (1.5 + Math.random() * 3.5) * power;
+        const speed = (1.8 + Math.random() * 4.2) * power;
         particles.push({
           x, y, px: x, py: y,
           vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
           life: 1, decay: .010 + Math.random() * .012,
-          color: palette[Math.floor(Math.random() * palette.length)], size: .7 + Math.random() * 1.5
+          color: palette[Math.floor(Math.random() * palette.length)], size: .9 + Math.random() * 1.8
         });
       }
       if (!fireworksFrame) fireworksFrame = requestAnimationFrame(drawFireworks);
@@ -891,11 +920,49 @@
       fullscreenToggle.setAttribute('aria-pressed', Boolean(document.fullscreenElement));
     });
 
+    function starfield() {
+      if (reducedMotion.matches) return;
+      const field = byId('starfield');
+      for (let i = 0; i < 48; i++) {
+        const star = document.createElement('span');
+        for (const [key, value] of Object.entries({
+          x: `${(Math.random() * 100).toFixed(1)}%`,
+          y: `${(5 + Math.random() * 82).toFixed(1)}%`,
+          s: `${(5 + Math.random() * 11).toFixed(1)}px`,
+          a: (.45 + Math.random() * .5).toFixed(2),
+          d: `${(1.1 + Math.random() * .9).toFixed(2)}s`,
+          delay: `${(Math.random() * .42).toFixed(2)}s`
+        })) star.style.setProperty(`--${key}`, value);
+        star.addEventListener('animationend', () => star.remove());
+        field.append(star);
+      }
+    }
+    function scatterGifts() {
+      if (reducedMotion.matches) return;
+      const presents = byId('presents');
+      for (const holder of presents.querySelectorAll('.gift-float')) {
+        holder.style.setProperty('--sx', `${((Math.random() * 2 - 1) * 58).toFixed(1)}px`);
+        holder.style.setProperty('--sy', `${(-14 - Math.random() * 52).toFixed(1)}px`);
+        holder.style.setProperty('--sr', `${((Math.random() * 2 - 1) * 20).toFixed(1)}deg`);
+        holder.style.setProperty('--delay', `${(Math.random() * .2).toFixed(2)}s`);
+      }
+      presents.classList.remove('scatter');
+      void presents.getBoundingClientRect();
+      presents.classList.add('scatter');
+    }
+    function bigBang(x, y) {
+      if (reducedMotion.matches) return;
+      const { width, height } = stage.getBoundingClientRect();
+      burst(x, y, 1.8);
+      setTimeout(() => burst(width * (.18 + Math.random() * .64), height * (.14 + Math.random() * .46), 1.3), 140);
+      setTimeout(() => burst(width * (.18 + Math.random() * .64), height * (.14 + Math.random() * .46), 1.4), 300);
+      setTimeout(() => burst(width * .5, height * .24, 1.2), 470);
+      starfield();
+      scatterGifts();
+    }
     function celebration() {
       const { width, height } = stage.getBoundingClientRect();
-      burst(width * .62, height * .28, 1.5);
-      setTimeout(() => burst(width * .38, height * .36, 1), 240);
-      setTimeout(() => burst(width * .78, height * .42, 1.1), 520);
+      bigBang(width * .5, height * .3);
     }
     function lightUp() {
       stage.dataset.phase = 'lit';
@@ -908,7 +975,7 @@
     stage.addEventListener('click', (event) => {
       if (stage.dataset.phase !== 'lit' || event.target.closest('button, .companion')) return;
       const { left, top } = stage.getBoundingClientRect();
-      burst(event.clientX - left, event.clientY - top, .8 + Math.random() * .45);
+      bigBang(event.clientX - left, event.clientY - top);
     });
 
     function greet(companion) {
@@ -919,8 +986,7 @@
       const view = stage.getBoundingClientRect();
       const x = bounds.left + bounds.width / 2 - view.left;
       const y = bounds.top + bounds.height / 2 - view.top;
-      burst(x, y - 24, .6);
-      if (companion.id === 'santa') setTimeout(() => burst(x + 46, y - 66, .85), 190);
+      bigBang(x, y - 24);
     }
     const companions = byId('companions');
     companions.addEventListener('click', (event) => {

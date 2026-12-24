@@ -104,6 +104,7 @@
       opacity: 0; transition: opacity 1.1s ease .5s, transform 1.1s ease .5s;
     }
     .stage[data-phase='lit'] .message { opacity: 1; transform: translateY(-50%); }
+    .stage.resizing .message { transition: none; }
     .kicker { display: flex; align-items: center; gap: 11px; margin: 0 0 21px; color: var(--gold); }
     .kicker::before { content: ''; width: 25px; height: 1px; background: #ddba7c9c; }
     h1 {
@@ -611,7 +612,11 @@
     }
 
     const scene = byId('scene');
+    let resizeTimer = 0;
     function fitScene() {
+      stage.classList.add('resizing');
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => stage.classList.remove('resizing'), 90);
       const aspect = innerWidth / innerHeight;
       const width = aspect >= 16 / 9 ? 900 * aspect : Math.min(1600, Math.max(640, 900 * aspect));
       const height = width / aspect;

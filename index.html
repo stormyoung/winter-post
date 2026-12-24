@@ -124,16 +124,6 @@
     }
     .tip-qr-hint { margin: 0 0 4px; color: #e2d3ab; font-size: 12px; letter-spacing: .12em; line-height: 1.9; }
     .tip-qr-hint span { color: #9fae9c; font-size: 11px; letter-spacing: .08em; }
-    .tip-entry {
-      position: absolute; z-index: 11; left: clamp(20px, 4.4vw, 72px); top: clamp(18px, 3.6vh, 38px);
-      min-height: 46px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px;
-      color: #e8d6acb8; border: 1px solid #e8cd8f4a; border-radius: 24px;
-      background: #0c211a80; backdrop-filter: blur(6px);
-      font-size: 12px; letter-spacing: .14em; cursor: pointer;
-      transition: color .25s, border-color .25s, background-color .25s, transform .25s;
-    }
-    .tip-entry .icon { width: 20px; height: 20px; color: var(--gold); }
-    .tip-entry:hover { color: #fff0c7; border-color: #e8cd8fa8; background: #e8cd8f1f; }
     .tip-card {
       position: fixed; width: min(calc(100% - 36px), 420px); max-height: calc(100% - 36px); margin: auto;
       border: 1px solid #d8b87d80; border-radius: 12px;
@@ -226,11 +216,9 @@
       .hud-bottom { bottom: 18px; }
       .controls { gap: 0; }
       .control { width: 38px; }
-      .tip-entry { left: 18px; top: 18px; }
     }
     @media (max-width: 420px) {
       .control { width: 36px; }
-      .tip-entry { left: 18px; top: 18px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
@@ -361,12 +349,12 @@
           <button class="control" id="barrage-toggle" type="button" aria-pressed="true" aria-label="关闭祝福弹幕" title="弹幕"><svg class="icon" aria-hidden="true"><use href="#icon-barrage"/></svg></button>
           <button class="control" id="sound-toggle" type="button" aria-pressed="false" aria-label="开启铃铛音乐" title="铃铛音乐"><svg class="icon" aria-hidden="true"><use href="#icon-sound"/></svg></button>
           <button class="control" id="snow-toggle" type="button" aria-pressed="true" aria-label="关闭飘雪" title="飘雪"><svg class="icon" aria-hidden="true"><use href="#icon-snow"/></svg></button>
+          <button class="control" id="tip-open" type="button" aria-label="请作者吃苹果" title="请作者吃苹果" aria-haspopup="dialog" aria-controls="tip-card"><svg class="icon" aria-hidden="true"><use href="#icon-apple"/></svg></button>
           <button class="control" id="fullscreen-toggle" type="button" aria-label="进入全屏" title="全屏"><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg></button>
         </div>
       </header>
 
       <footer class="hud-bottom"><time datetime="12-24">12.24</time></footer>
-      <button class="tip-entry" id="tip-open" type="button" aria-label="请作者吃苹果" title="请作者吃苹果" aria-haspopup="dialog" aria-controls="tip-card"><svg class="icon" aria-hidden="true"><use href="#icon-apple"/></svg>打赏</button>
     </div>
 
     <button class="enter" id="enter" type="button" aria-label="轻触屏幕，点亮这一夜">

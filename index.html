@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1713">
+  <meta name="description" content="一张来自冬日邮局的圣诞贺卡。松枝、暖灯和一场轻轻落下的雪。">
+  <title>把冬夜点亮 · 冬日邮局</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23182c23'/%3E%3Cpath d='m32 9 5.4 16.5L55 32l-17.6 6.5L32 55l-5.4-16.5L9 32l17.6-6.5Z' fill='%23efd195'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #0b1713;
+      --ivory: #f7eedb;
+      --gold: #efcf90;
+      --muted: #b9c1ae;
+      --faint: #a0aa95;
+      --line: #d2bb8430;
+      --serif: 'Songti SC', 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', STSong, SimSun, serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --paper: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h180v180H0z' filter='url(%23n)' opacity='.27'/%3E%3C/svg%3E");
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      isolation: isolate;
+      color: var(--ivory);
+      background: radial-gradient(ellipse at 72% 45%, #192e24 0%, #111f18 42%, var(--ink) 76%);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: .28;
+      pointer-events: none;
+      background: var(--paper) 0 0 / 180px 180px;
+    }
+    button { font: inherit; }
+    button:focus-visible { outline: 2px solid #fff1b9; outline-offset: 4px; }
+    .wrap { width: min(calc(100% - clamp(40px, 11vw, 168px)), 1256px); margin-inline: auto; }
+    .icon { width: 20px; height: 20px; flex: none; }
+    .micro { font-size: 10px; font-weight: 600; letter-spacing: .23em; }
+    .site-header, .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .site-header { min-height: 83px; border-bottom: 1px solid var(--line); }
+    .wordmark { display: flex; align-items: center; gap: 13px; }
+    .wordmark-stamp {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #e8cd8f54;
+      background: #e8cd8f0a;
+      color: var(--gold);
+      border-radius: 50%;
+    }
+    .wordmark-stamp .icon { width: 22px; height: 22px; }
+    .wordmark-name { display: block; margin-bottom: 3px; font: 700 17px/1.18 var(--serif); letter-spacing: .13em; }
+    .wordmark-caption { display: block; color: var(--faint); font-size: 8px; letter-spacing: .2em; }
+    .edition { display: flex; align-items: center; gap: 10px; color: var(--gold); }
+    .edition .icon { width: 13px; height: 13px; }
+    .edition .micro { color: var(--faint); white-space: nowrap; }
+    .edition time { padding-left: 10px; border-left: 1px solid var(--line); white-space: nowrap; }
+    .hero {
+      flex: 1 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+      gap: clamp(30px, 5.35vw, 84px);
+      padding-block: clamp(23px, 4.55vh, 56px);
+      align-items: center;
+    }
+    .hero-copy { padding: 8px 0 13px; }
+    .kicker { margin: 0 0 24px; display: flex; gap: 11px; align-items: center; color: var(--gold); }
+    .kicker::before { content: ''; width: 27px; height: 1px; background: #ddba7c9c; }
+    h1 {
+      margin: 0;
+      font: 700 clamp(58px, 7.55vw, 112px)/1.03 var(--serif);
+      letter-spacing: -.105em;
+      text-shadow: 0 7px 38px #040b0866;
+    }
+    h1 span { display: block; }
+    h1 .accent { margin-top: 4px; color: var(--gold); }
+    .intro { margin: 25px 0 0; color: var(--muted); font-size: clamp(14px, 1.13vw, 16px); line-height: 1.96; letter-spacing: .09em; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 11px; margin-top: 30px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 47px;
+      padding: 0 17px;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      cursor: pointer;
+      transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s, transform .2s;
+    }
+    .button .icon { width: 17px; height: 17px; }
+    .button-primary { color: #212417; background: #eccc8d; border-color: #f1d49a; box-shadow: 0 5px 22px #d9a34d27, inset 0 1px 0 #fff0bc7a; }
+    .button-secondary { color: var(--ivory); background: #f6e9bd08; border-color: #dfcc9c48; }
+    .button-secondary .icon { color: var(--gold); }
+    .light-status { display: flex; align-items: center; gap: 9px; min-height: 18px; margin: 22px 0 0; color: var(--faint); font-size: 11px; letter-spacing: .14em; }
+    .light-status::before { content: ''; border-radius: 50%; width: 6px; height: 6px; background: #7f8a71; transition: background .3s, box-shadow .3s; }
+    .light-status[data-lit='true']::before { background: #f3d897; box-shadow: 0 0 11px #f4c975a3; }
+    .postcard {
+      position: relative;
+      height: clamp(440px, min(74vh, calc(90.9vh - 146px)), 690px);
+      min-width: 0;
+      margin: 0;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid #c5ad754d;
+      border-radius: 12px;
+      background: radial-gradient(ellipse at 50% 44%, #2e5140 0%, #1b382c 42%, #142a21 68%, #10241c 100%);
+      box-shadow: 0 24px 70px #030a0694, inset 0 0 56px #050e0a45;
+    }
+    .postcard::before, .postcard::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+    .postcard::before { z-index: 2; background: var(--paper) 0 0 / 180px 180px; opacity: .26; mix-blend-mode: soft-light; }
+    .postcard::after { z-index: 2; background: radial-gradient(ellipse at 50% 47%, transparent 44%, #08181051 100%); }
+    .mount { position: absolute; z-index: 3; inset: 12px; border: 1px solid #ead29825; border-radius: 5px; pointer-events: none; }
+    .corner { position: absolute; width: 16px; height: 16px; border: solid #eac883a1; border-width: 1px 0 0 1px; border-top-left-radius: 4px; }
+    .corner:nth-child(1) { top: -1px; left: -1px; }
+    .corner:nth-child(2) { top: -1px; right: -1px; transform: rotate(90deg); }
+    .corner:nth-child(3) { bottom: -1px; right: -1px; transform: rotate(180deg); }
+    .corner:nth-child(4) { bottom: -1px; left: -1px; transform: rotate(270deg); }
+    .scene { position: absolute; inset: 13px 0 20px; width: 100%; height: calc(100% - 33px); display: block; }
+    .scene-top, .scene-bottom { position: absolute; z-index: 4; left: 29px; right: 29px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .scene-top { top: 26px; }
+    .scene-bottom { bottom: 25px; }
+    .scene-index { display: flex; flex-direction: column; gap: 5px; }
+    .scene-index b { color: #ebd4a2; font: 700 15px/1.1 var(--serif); letter-spacing: .14em; }
+    .scene-index .micro, .scene-bottom .micro { font-size: 9px; color: #bdc3ab; }
+    .scene-bottom .place { display: flex; align-items: center; gap: 7px; }
+    .scene-bottom .icon { color: var(--gold); width: 12px; height: 12px; }
+    .scene-bottom time { font: italic 15px/1 Georgia, serif; color: #e4c58d; white-space: nowrap; }
+    .snow-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 11px;
+      color: #e6d9b6;
+      border: 1px solid #e8d09e45;
+      border-radius: 5px;
+      background: #0a211898;
+      font-size: 11px;
+      letter-spacing: .13em;
+      cursor: pointer;
+      transition: background-color .2s, border-color .2s, color .2s;
+    }
+    .snow-button .icon { width: 14px; height: 14px; }
+    .snow-button[aria-pressed='false'] { color: var(--faint); background: #0a2118e0; border-color: #d3d7bc24; }
+    .light-emission, .light-haze, .star-facets { transition: opacity .75s ease; }
+    .postcard[data-lit='false'] .light-emission { opacity: .065; }
+    .postcard[data-lit='false'] .light-haze { opacity: .09; }
+    .postcard[data-lit='false'] .star-facets { opacity: .42; }
+    .bulb.shimmer { animation: shimmer var(--tempo) var(--phase) ease-in-out infinite alternate; }
+    @keyframes shimmer { from { opacity: .51; } to { opacity: 1; } }
+    .snow {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+      pointer-events: none;
+      transition: opacity .5s;
+    }
+    .flake { position: absolute; top: 0; bottom: 0; left: var(--x); width: var(--size); animation: snowfall var(--duration) var(--delay) linear infinite; }
+    .flake::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: #fff2d4;
+      box-shadow: 0 0 7px #f6e5bd7e;
+    }
+    @keyframes snowfall {
+      0% { transform: translate3d(0, -3%, 0); opacity: 0; }
+      9%, 82% { opacity: var(--alpha); }
+      100% { transform: translate3d(var(--drift), 103%, 0); opacity: 0; }
+    }
+    .postcard[data-snow='false'] .snow { opacity: 0; }
+    .postcard[data-snow='false'] .flake, .postcard[data-lit='false'] .shimmer { animation-play-state: paused; }
+    .site-footer { min-height: 63px; border-top: 1px solid var(--line); color: var(--faint); }
+    .footer-wish { display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: .09em; }
+    .footer-wish .icon { height: 13px; width: 13px; color: var(--gold); }
+    .site-footer .micro { font-size: 9px; }
+    .greeting {
+      position: fixed;
+      width: min(calc(100% - 36px), 450px);
+      max-height: calc(100% - 36px);
+      margin: auto;
+      border: 1px solid #d8b87d80;
+      border-radius: 12px;
+      padding: 36px clamp(20px, 6vw, 43px);
+      color: var(--ivory);
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 3%, #345342, #162e24 72%);
+      box-shadow: 0 20px 70px #010906a0, inset 0 0 0 8px #e4c78e0c;
+    }
+    .greeting[open] { animation: arrive .28s ease-out; }
+    .greeting::backdrop { background: #07110dd1; backdrop-filter: blur(5px); }
+    .greeting .kicker { justify-content: center; margin: 16px 0 13px; }
+    .greeting .kicker::before { display: none; }
+    .greeting-emblem { width: 62px; height: 62px; display: grid; place-items: center; margin: 0 auto; border: 1px solid #e9cf9373; border-radius: 50%; color: var(--gold); background: #e9cf9314; }
+    .greeting-emblem .icon { width: 29px; height: 29px; }
+    .greeting h2 { margin: 0; font: 700 clamp(29px, 7vw, 42px)/1.16 var(--serif); color: var(--gold); letter-spacing: -.045em; }
+    .greeting-copy { margin: 17px 0 21px; color: var(--muted); font-size: 14px; line-height: 1.95; }
+    .close-button { position: absolute; top: 12px; right: 12px; color: var(--ivory); background: transparent; border: 1px solid transparent; border-radius: 50%; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(9px) scale(.98); } to { opacity: 1; transform: none; } }
+    @media (hover: hover) {
+      .button-primary:hover { background: #f9dea4; box-shadow: 0 6px 24px #d9a34d47; transform: translateY(-2px); }
+      .button-secondary:hover, .close-button:hover { border-color: #e4c8889a; background: #f6e9bd13; }
+      .snow-button:hover { color: #fff0c7; border-color: #e4c8889a; }
+    }
+    .button:active { transform: translateY(1px); }
+    @media (max-width: 880px) {
+      .wrap { width: min(calc(100% - 52px), 650px); }
+      .site-header { min-height: 65px; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 25px; padding-block: 27px; }
+      .hero-copy { padding: 0; }
+      .kicker { margin-bottom: 13px; }
+      h1 { font-size: clamp(59px, 11vw, 78px); }
+      h1 .accent { margin-top: 1px; }
+      .intro { margin-top: 14px; }
+      .actions { margin-top: 19px; }
+      .light-status { margin-top: 10px; }
+      .postcard { height: clamp(375px, 104vw, 650px); }
+      .site-footer { min-height: 57px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 36px); }
+      .edition .micro, .edition > .icon { display: none; }
+      .edition time { padding-left: 0; border: 0; }
+      .hero { gap: 21px; padding-block: 23px; }
+      h1 { display: flex; align-items: baseline; gap: .055em; font-size: clamp(40px, 12.8vw, 57px); white-space: nowrap; }
+      h1 .accent { margin-top: 0; }
+      .intro { line-height: 1.8; }
+      .actions { margin-top: 16px; }
+      .postcard { height: clamp(335px, 104vw, 500px); border-radius: 9px; }
+      .mount { inset: 8px; }
+      .scene { inset: 4px 0 10px; height: calc(100% - 14px); }
+      .scene-top, .scene-bottom { left: 18px; right: 18px; }
+      .scene-top { top: 17px; }
+      .scene-bottom { bottom: 17px; }
+      .scene-index b { font-size: 14px; }
+      .scene-index .micro, .scene-bottom .micro { font-size: 8px; }
+      .footer-wish { letter-spacing: .045em; }
+      .site-footer .micro { letter-spacing: .12em; text-align: right; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+      .flake { animation: none; opacity: var(--alpha); transform: translateY(var(--rest)); }
+      .bulb.shimmer, .greeting[open] { animation: none; }
+      .button-primary:hover, .button:active { transform: none; }
+    }
+  </style>
+  <noscript><style>.actions, .snow-button, .light-status { display: none; }</style></noscript>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icon-sprig" viewBox="0 0 24 24">
+      <path d="M12 3v17m0-2-6-3m6-1-5-3m5-1L9 7m3 11 6-3m-6-1 5-3m-5-1 3-3" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24"><path d="M12 1c.9 6.5 4.5 10.1 11 11-6.5.9-10.1 4.5-11 11C11.1 16.5 7.5 12.9 1 12 7.5 11.1 11.1 7.5 12 1Z" fill="currentColor"/></symbol>
+    <symbol id="icon-lights" viewBox="0 0 24 24">
+      <path d="M10 18.5h4m-3.4 2.6h2.8m-4.1-5.2v-.6c0-1.5-2.4-2.7-2.4-5.4a5.1 5.1 0 1 1 10.2 0c0 2.7-2.4 3.9-2.4 5.4v.6ZM12 1.7v1m8.3 7.5h1.1M2.6 10.2h1.1m2.2-5.7.8.8m10.6 0 .8-.8" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-envelope" viewBox="0 0 24 24">
+      <rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="m4.2 7 7.8 6 7.8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-snow" viewBox="0 0 24 24">
+      <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4.7l3 2.6 3-2.6M9 19.3l3-2.6 3 2.6M4 10.4l3.8-1.3-.8-3.8m10 13.4-.8-3.8 3.8-1.3M4 13.6l3.8 1.3-.8 3.8m10-13.4-.8 3.8 3.8 1.3" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </svg>
+  <header class="site-header wrap">
+    <div class="wordmark">
+      <span class="wordmark-stamp" aria-hidden="true"><svg class="icon"><use href="#icon-sprig"/></svg></span>
+      <div><span class="wordmark-name">冬日邮局</span><span class="wordmark-caption" lang="en">THE WINTER POST</span></div>
+    </div>
+    <div class="edition">
+      <svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg>
+      <span class="micro" lang="en">CHRISTMAS EDITION</span><time class="micro" datetime="12-25" lang="en">DEC. 25</time>
+    </div>
+  </header>
+  <main class="hero wrap">
+    <section class="hero-copy" aria-labelledby="title">
+      <p class="kicker micro" lang="en">A LITTLE CHRISTMAS MAGIC</p>
+      <h1 id="title"><span>把冬夜</span><span class="accent">点亮。</span></h1>
+      <p class="intro">雪落下来的时候，世界会安静一点。<br>把今晚的第一束光，留给自己。</p>
+      <div class="actions">
+        <button class="button button-primary" id="lights-toggle" type="button" aria-pressed="true" aria-controls="tree-illustration">
+          <svg class="icon" aria-hidden="true"><use href="#icon-lights"/></svg>切换灯光
+        </button>
+        <button class="button button-secondary" id="greeting-open" type="button" aria-haspopup="dialog" aria-controls="greeting">
+          <svg class="icon" aria-hidden="true"><use href="#icon-envelope"/></svg>打开贺卡
+        </button>
+      </div>
+      <p class="light-status" id="light-status" data-lit="true" role="status">灯串已点亮</p>
+    </section>
+    <figure class="postcard" id="postcard" data-lit="true" data-snow="true">
+      <div class="mount" aria-hidden="true"><i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i></div>
+      <div class="scene-top">
+        <div class="scene-index"><b>雪夜松林</b><span class="micro" lang="en">THE WINTER GROVE</span></div>
+        <button class="snow-button" id="snow-toggle" type="button" aria-pressed="true" aria-controls="snow">
+          <svg class="icon" aria-hidden="true"><use href="#icon-snow"/></svg>飘雪
+        </button>
+      </div>
+      <svg class="scene" id="tree-illustration" viewBox="0 0 660 624" role="img" aria-label="雪夜里，一棵缀满彩灯与金星的圣诞树，树下放着系着丝带的礼物。">
+        <defs>
+          <radialGradient id="aura"><stop stop-color="#d6c087" stop-opacity=".21"/><stop offset=".51" stop-color="#acaa6b" stop-opacity=".09"/><stop offset="1" stop-color="#7f9765" stop-opacity="0"/></radialGradient>
+          <radialGradient id="ground"><stop stop-color="#a5b097" stop-opacity=".29"/><stop offset=".56" stop-color="#7d9e87" stop-opacity=".11"/><stop offset="1" stop-color="#557b67" stop-opacity="0"/></radialGradient>
+          <radialGradient id="foot-shadow"><stop stop-color="#050d09" stop-opacity=".91"/><stop offset=".63" stop-color="#081911" stop-opacity=".64"/><stop offset="1" stop-color="#0c2018" stop-opacity="0"/></radialGradient>
+          <linearGradient id="pine-shade" x2=".22" y2="1"><stop stop-color="#527451"/><stop offset=".49" stop-color="#244b36"/><stop offset="1" stop-color="#0b2319"/></linearGradient>
+          <linearGradient id="bark"><stop stop-color="#231c14"/><stop offset=".55" stop-color="#694d34"/><stop offset="1" stop-color="#26221a"/></linearGradient>
+          <radialGradient id="orn-red" cx="32%" cy="23%" r="78%"><stop stop-color="#ffd0aa"/><stop offset=".17" stop-color="#d98371"/><stop offset=".49" stop-color="#a94846"/><stop offset=".85" stop-color="#702a35"/><stop offset="1" stop-color="#441f27"/></radialGradient>
+          <radialGradient id="orn-gold" cx="33%" cy="23%" r="77%"><stop stop-color="#ffecb3"/><stop offset=".27" stop-color="#e6bc70"/><stop offset=".63" stop-color="#b37e3f"/><stop offset="1" stop-color="#745230"/></radialGradient>
+          <radialGradient id="orn-pearl" cx="34%" cy="25%" r="76%"><stop stop-color="#fff3d8"/><stop offset=".44" stop-color="#d7c6a3"/><stop offset="1" stop-color="#778377"/></radialGradient>
+          <radialGradient id="glow-gold"><stop stop-color="#ffda85" stop-opacity=".87"/><stop offset=".37" stop-color="#ffbb55" stop-opacity=".28"/><stop offset="1" stop-color="#f6a842" stop-opacity="0"/></radialGradient>
+          <radialGradient id="glow-red"><stop stop-color="#ffc1a0" stop-opacity=".8"/><stop offset=".35" stop-color="#f8835a" stop-opacity=".33"/><stop offset="1" stop-color="#e9634d" stop-opacity="0"/></radialGradient>
+          <radialGradient id="glow-mint"><stop stop-color="#e5ffd0" stop-opacity=".76"/><stop offset=".34" stop-color="#b6eb9e" stop-opacity=".30"/><stop offset="1" stop-color="#91d38c" stop-opacity="0"/></radialGradient>
+          <radialGradient id="star-glow"><stop stop-color="#fff5bc" stop-opacity=".97"/><stop offset=".24" stop-color="#f9cf7a" stop-opacity=".46"/><stop offset=".57" stop-color="#eeb258" stop-opacity=".15"/><stop offset="1" stop-color="#eeb258" stop-opacity="0"/></radialGradient>
+          <linearGradient id="star-gold" x2=".82" y2="1"><stop stop-color="#fff9cf"/><stop offset=".48" stop-color="#f3cb7e"/><stop offset="1" stop-color="#b9803f"/></linearGradient>
+          <path id="far-pine" d="M0 0 8 23 5 22 17 41 12 40 23 56 16 55 28 70 3 69 3 77-3 77-3 69-28 70-16 55-23 56-12 40-17 41-5 22-8 23Z"/>
+          <path id="sky-spark" d="M0-8C.6-2.6 2.7-.6 8 0 2.7.6.6 2.6 0 8-.6 2.6-2.7.6-8 0-2.7-.6-.6-2.6 0-8Z"/>
+        </defs>
+        <ellipse class="light-haze" cx="330" cy="287" rx="294" ry="274" fill="url(#aura)"/>
+        <g fill="none" stroke="#e7cd91">
+          <circle cx="330" cy="282" r="213" opacity=".18"/>
+          <circle cx="330" cy="282" r="201" opacity=".11" stroke-dasharray="1 5"/>
+          <path d="M115 282h12m406 0h12M330 68v14" opacity=".39"/>
+        </g>
+        <g fill="#eccf98">
+          <use href="#sky-spark" transform="translate(178 167) scale(.93)" opacity=".78"/>
+          <use href="#sky-spark" transform="translate(497 165) scale(.67)" opacity=".66"/>
+          <use href="#sky-spark" transform="translate(526 261) scale(1.25)" opacity=".72"/>
+          <use href="#sky-spark" transform="translate(131 330) scale(.68)" opacity=".62"/>
+          <use href="#sky-spark" transform="translate(447 105) scale(.44)" opacity=".63"/>
+          <use href="#sky-spark" transform="translate(105 225) scale(.44)" opacity=".42"/>
+          <use href="#sky-spark" transform="translate(561 355) scale(.55)" opacity=".59"/>
+        </g>
+        <g id="sky-dust" fill="#f4dec0"></g>
+        <path d="M0 465C70 455 88 434 155 444c72 10 123 31 203 17 82-15 126-41 199-34 42 4 71 15 103 13v145H0Z" fill="#0d241c" opacity=".48"/>
+        <g fill="#10271e" opacity=".78">
+          <use href="#far-pine" transform="translate(34 367) scale(1.33)"/><use href="#far-pine" transform="translate(62 401) scale(.8)"/>
+          <use href="#far-pine" transform="translate(94 391) scale(.74)"/><use href="#far-pine" transform="translate(126 411) scale(.55)"/>
+          <use href="#far-pine" transform="translate(524 395) scale(.65)"/><use href="#far-pine" transform="translate(564 377) scale(.89)"/>
+          <use href="#far-pine" transform="translate(605 355) scale(1.23)"/><use href="#far-pine" transform="translate(636 389) scale(1.11)"/>
+        </g>
+        <path d="M0 502c81-15 158-27 250-14 95 13 163-18 247-17 65 1 114 11 163 12v141H0Z" fill="#91a78b" opacity=".055"/>
+        <ellipse cx="330" cy="539" rx="321" ry="59" fill="url(#ground)"/>
+        <ellipse cx="330" cy="546" rx="247" ry="31" fill="url(#foot-shadow)"/>
+        <path d="M33 553c56-9 108-7 153-2m275 10c56-9 106-8 163-2M82 528c41-6 85-8 109-7m306 11c38-4 70-3 96 1" fill="none" stroke="#d5d6b180" stroke-linecap="round" opacity=".32"/>
+        <path d="M311 477h37l8 62c-8 6-36 8-50 2Z" fill="url(#bark)"/>
+        <g id="pine">
+          <path d="M330 109c-19 36-27 47-49 73l21-5c-20 28-40 46-65 62l28-4c-21 29-44 46-75 65l34-4c-23 28-53 49-82 67l36-4c-25 30-49 51-68 61l30-1c-21 31-45 56-67 70 73 44 381 42 454 4-26-22-53-48-73-74l30 2c-37-24-61-47-78-67l31 2c-30-19-56-43-77-71l32 6c-30-20-57-44-75-66l26 5c-23-16-49-44-66-65l21 5c-27-29-35-42-50-70Z" fill="url(#pine-shade)"/>
+        </g>
+        <g id="garlands" fill="none" stroke="#e0b76a" stroke-width="1.1" stroke-linecap="round" opacity=".46">
+          <path d="M301 184Q329 198 366 179"/><path d="M271 237C302 251 354 244 394 216"/>
+          <path d="M234 290C278 311 360 293 428 257"/><path d="M195 351C261 383 390 346 457 307"/>
+          <path d="M154 413C226 450 400 415 493 359"/><path d="M122 483C210 518 440 474 532 425"/>
+        </g>
+        <g id="ornaments"></g>
+        <g id="light-emission" class="light-emission"></g>
+        <g id="tree-star">
+          <circle class="light-haze" cx="330" cy="86" r="80" fill="url(#star-glow)"/>
+          <g class="light-emission" stroke="#ffe5a2" fill="none" stroke-linecap="round">
+            <path d="M330 38v11m0 66v15m-55-44h18m74 0h18m-92-36 7 7m60 59 7 7m-74 0 7-7m60-59 7-7" opacity=".46"/>
+            <circle cx="330" cy="86" r="39" stroke-dasharray="1 5" opacity=".39"/>
+          </g>
+          <path d="m330 52 8.5 23 24.4 1-19 15.5 6.6 23.5-20.5-13.7-20.5 13.7 6.6-23.5-19-15.5 24.4-1Z" fill="url(#star-gold)" stroke="#ffe2a6" stroke-width=".65"/>
+          <g class="star-facets">
+            <path d="m330 52 8.5 23-8.5 12.8Zm32.9 24-19 15.5-13.9-3.7Zm-12.4 39L330 101.3V87.8Zm-41 0 6.6-23.5 13.9-3.7Zm-12.4-39 24.4-1 8.5 12.8Z" fill="#fff8d8" opacity=".49"/>
+            <path d="M330 52v35.8l32.9-11.8M330 87.8l20.5 27.2M330 87.8l-20.5 27.2M330 87.8l-32.9-11.8" fill="none" stroke="#fff8d8" stroke-width=".8" opacity=".7"/>
+          </g>
+        </g>
+        <g id="presents">
+          <path d="M260 522h55v37h-55z" fill="#9d443d"/><path d="M282 522h10v37h-10z" fill="#ebbe77"/>
+          <path d="M345 529h53v34h-53z" fill="#cfaa68"/><path d="M369 529h8v34h-8z" fill="#833d3d"/>
+        </g>
+      </svg>
+      <div class="snow" id="snow" aria-hidden="true"></div>
+      <figcaption class="scene-bottom">
+        <span class="place micro" lang="en"><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg>ILLUSTRATED POSTCARD&nbsp; / &nbsp;01</span>
+        <time datetime="12-25">25 XII</time>
+      </figcaption>
+    </figure>
+  </main>
+  <footer class="site-footer wrap">
+    <span class="footer-wish"><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg>谨以此页，寄一场冬日好梦。</span>
+    <span class="micro" lang="en">MERRY CHRISTMAS</span>
+  </footer>
+  <dialog class="greeting" id="greeting" aria-labelledby="greeting-title" aria-describedby="greeting-copy">
+    <form method="dialog">
+      <button class="close-button" type="submit" aria-label="关闭贺卡"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      <span class="greeting-emblem" aria-hidden="true"><svg class="icon"><use href="#icon-envelope"/></svg></span>
+      <p class="kicker micro" lang="en">A WINTER WISH FOR YOU</p>
+      <h2 id="greeting-title">愿你有个<br>亮晶晶的冬天。</h2>
+      <p class="greeting-copy" id="greeting-copy">愿你所盼的，都在路上；<br>愿你走过的每段夜路，都有人为你留灯。</p>
+      <button class="button button-primary" type="submit" autofocus><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg>收下祝福</button>
+    </form>
+  </dialog>
+  <script>
+    const byId = (id) => document.getElementById(id);
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = (tag, attributes) => {
+      const element = document.createElementNS(ns, tag);
+      for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+      return element;
+    };
+    const point = (x, y) => `${x.toFixed(1)},${y.toFixed(1)}`;
+    function seededRandom(seed) {
+      return () => {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+    }
+
+    const foliage = [
+      [109, 179, 48, 331], [131, 219, 74, 326], [161, 261, 104, 333],
+      [197, 303, 131, 324], [233, 347, 153, 334], [269, 391, 176, 328],
+      [308, 434, 194, 331], [345, 476, 210, 326], [383, 517, 223, 333]
+    ];
+    const needleColors = ['#112e24', '#224835', '#32624a', '#4b7856', '#76966a', '#a2ab73'];
+    function renderBough(top, wing, span, center, random) {
+      const group = svg('g', {});
+      const skew = (random() - .5) * 13;
+      const scale = .57 + span / 490;
+      const p = (x, dy) => point(center + x * span, wing + (dy + skew * x) * scale);
+      const shape = `M${point(center, top)}
+        C${point(center - span * .26, top + 33)} ${p(-.56, -33)} ${p(-1.02, -9)}
+        Q${p(-.96, -1)} ${p(-.74, -5)} L${p(-.88, 6)} Q${p(-.71, 12)} ${p(-.51, 3)}
+        L${p(-.65, 14)} Q${p(-.5, 19)} ${p(-.3, 9)} L${p(-.41, 19)} Q${p(-.27, 25)} ${p(-.12, 13)}
+        Q${p(0, 28)} ${p(.17, 12)} Q${p(.25, 22)} ${p(.44, 14)} L${p(.33, 8)}
+        Q${p(.49, 17)} ${p(.64, 10)} L${p(.56, 1)} Q${p(.73, 9)} ${p(.88, 4)}
+        L${p(.79, -4)} Q${p(.96, 1)} ${p(1.03, -11)}
+        C${p(.57, -31)} ${point(center + span * .22, top + 28)} ${point(center, top)}Z`;
+      group.append(svg('path', { d: shape, fill: '#071c14', opacity: .41, transform: 'translate(0 4)' }));
+      group.append(svg('path', { d: shape, fill: 'url(#pine-shade)' }));
+      const texture = needleColors.map(() => []);
+      const twigs = [];
+      function fan(x, y, endX, endY, depth, density = 1) {
+        const dx = endX - x;
+        const dy = endY - y;
+        const bend = Math.abs(dx) * (.11 + random() * .14);
+        const length = Math.hypot(dx, dy);
+        const n = Math.max(6, Math.ceil(length * .52 * density));
+        twigs.push(`M${point(x, y)}Q${point(x + dx * .5, y + dy * .5 - bend)} ${point(endX, endY)}`);
+        for (let i = 0; i < n; i++) {
+          const t = (i + random() * 1.15) / (n + .25);
+          const bx = x + dx * t;
+          const by = y + dy * t - 2 * bend * t * (1 - t);
+          const tangent = Math.atan2(dy - 2 * bend * (1 - 2 * t), dx);
+          const width = (span * .053 + 3.3) * (.55 + .45 * Math.sin(Math.PI * t)) * (1.04 - t * .70);
+          for (const side of [-1, 1]) {
+            const angle = tangent + side * (.4 + random() * 1.04);
+            const needle = width * (.46 + random() * 1.15);
+            const vx = Math.cos(angle) * needle;
+            const vy = Math.sin(angle) * needle;
+            const highlight = Math.min(5, Math.floor(random() * 4.05 + depth));
+            texture[highlight].push(`M${point(bx, by)}Q${point(bx + vx * .63, by + vy * .31)} ${point(bx + vx, by + vy)}`);
+          }
+        }
+      }
+      for (const side of [-1, 1]) {
+        for (let i = 0; i < 8; i++) {
+          const reach = 1.02 - i * .119 + (random() - .5) * .045;
+          const y = top + (wing - top) * (.27 + (1 - reach) * .65);
+          const ex = center + side * reach * span;
+          const ey = wing + (1 - reach) * 16 - 7 + (random() - .5) * 14 + skew * side * reach;
+          const begin = center + side * span * (.016 + random() * .08);
+          const depth = i % 3 === 0 ? 1.4 : .4;
+          fan(begin, y, ex, ey, depth);
+          if (i < 6) {
+            for (let j = 0; j < 3; j++) {
+              const t = .31 + j * .19 + random() * .10;
+              const px = begin + (ex - begin) * t;
+              const py = y + (ey - y) * t - 7;
+              fan(px, py, px + (ex - begin) * (.14 + random() * .13), py + (j % 2 ? 12 : -14) * scale, depth + .3);
+            }
+          }
+        }
+      }
+      group.append(svg('path', { d: twigs.join(''), fill: 'none', stroke: '#b4a67a', 'stroke-width': .68, opacity: .35 }));
+      for (let i = 0; i < texture.length; i++) {
+        group.append(svg('path', { d: texture[i].join(''), fill: 'none', stroke: needleColors[i], 'stroke-width': i < 3 ? 1.02 : .75, 'stroke-linecap': 'round', opacity: i === 5 ? .74 : .92 }));
+      }
+      return group;
+    }
+
+    const ornaments = [
+      [330, 158, 5, 'gold'], [310, 194, 7, 'red'], [350, 208, 6, 'pearl'],
+      [287, 235, 7, 'gold'], [341, 248, 8, 'red'], [390, 251, 8, 'gold'],
+      [258, 279, 8, 'pearl'], [303, 286, 9, 'red'], [370, 300, 11, 'red'],
+      [416, 295, 7, 'pearl'], [221, 331, 8, 'red'], [274, 343, 10, 'gold'],
+      [326, 337, 7, 'pearl'], [408, 354, 9, 'gold'], [449, 347, 11, 'red'],
+      [182, 383, 7, 'gold'], [229, 403, 11, 'red'], [307, 389, 8, 'pearl'],
+      [357, 394, 9, 'red'], [396, 418, 9, 'pearl'], [466, 397, 10, 'gold'],
+      [151, 461, 10, 'red'], [200, 449, 9, 'pearl'], [262, 458, 9, 'gold'],
+      [322, 465, 12, 'red'], [448, 456, 10, 'red'], [513, 458, 9, 'gold']
+    ];
+    function renderOrnament(x, y, radius, tone) {
+      const group = svg('g', { transform: `translate(${x} ${y})` });
+      group.append(
+        svg('path', { d: `M0 ${-radius - 3}q-3 -4 0 -4t0 4`, fill: 'none', stroke: '#cbb07b', 'stroke-width': .8 }),
+        svg('circle', { cx: 1, cy: 2, r: radius + 1.5, fill: '#081b12', opacity: .54 }),
+        svg('circle', { r: radius, fill: `url(#orn-${tone})`, stroke: '#e2c089', 'stroke-opacity': .52, 'stroke-width': .6 }),
+        svg('rect', { x: -radius * .27, y: -radius - 2, width: radius * .54, height: 3, rx: .55, fill: '#c49d5f' }),
+        svg('ellipse', { cx: -radius * .33, cy: -radius * .37, rx: radius * .21, ry: radius * .10, fill: '#ffedc2', opacity: .78, transform: 'rotate(-34)' })
+      );
+      if (radius >= 9) {
+        group.append(svg('path', { d: `M${-radius * .91} 1Q0 ${radius * .65} ${radius * .91} 1 M${-radius * .77} 4Q0 ${radius * .85} ${radius * .77} 4`, fill: 'none', stroke: '#ffdf9f', 'stroke-width': .62, opacity: .63 }));
+      }
+      return group;
+    }
+
+    const bulbs = [ ['gold', '#ffdf91'], ['gold', '#fff0c7'], ['red', '#ffab88'], ['mint', '#e4efbd'] ];
+    function renderBulb(x, y, radius, random, sparkle = false) {
+      const [glow, color] = bulbs[Math.floor(random() * bulbs.length)];
+      const bulb = svg('g', { class: random() < .23 ? 'bulb shimmer' : 'bulb', transform: `translate(${point(x, y)})` });
+      bulb.style.setProperty('--tempo', `${(2 + random() * 3.8).toFixed(2)}s`);
+      bulb.style.setProperty('--phase', `${(-random() * 6).toFixed(2)}s`);
+      bulb.append(
+        svg('circle', { r: radius * (sparkle ? 8.5 : 5.7), fill: `url(#glow-${glow})` }),
+        svg('circle', { r: radius, fill: color }),
+        svg('circle', { r: radius * .42, fill: '#fffce3' })
+      );
+      if (sparkle) {
+        bulb.append(svg('use', { href: '#sky-spark', transform: `scale(${(radius * .32).toFixed(2)})`, fill: color, opacity: .9 }));
+      }
+      return bulb;
+    }
+
+    const wrapping = {
+      cranberry: ['#933b3a', '#66282b', '#b3564c', '#f0c782', '#fff0b7'],
+      evergreen: ['#33594a', '#203f35', '#4a7461', '#e0cd9f', '#fff0cc'],
+      gold: ['#c59c5d', '#8f693f', '#dcbc83', '#933d48', '#d88379'],
+      cream: ['#cdbd9b', '#907c5e', '#e8d6ac', '#a14a4e', '#df8981']
+    };
+    function renderGift(x, y, width, height, depth, paper, bow) {
+      const [front, side, top, ribbon, shine] = wrapping[paper];
+      const rise = Math.round(depth * .52);
+      const center = width * .48;
+      const band = Math.round(width * .15);
+      const group = svg('g', { transform: `translate(${x} ${y})` });
+      const path = (d, fill, stroke = 'none', sw = 1, opacity = 1) => svg('path', { d, fill, stroke, 'stroke-width': sw, opacity, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+      group.append(
+        svg('ellipse', { cx: width * .55, cy: height, rx: width * .64, ry: 7, fill: '#080f0c', opacity: .39 }),
+        path(`M0 0H${width}v${height}H0Z`, front, top, .45),
+        path(`M${width} 0l${depth} ${-rise}v${height}l${-depth} ${rise}Z`, side),
+        path(`M-2-1l${depth} ${-rise}h${width + 4}l${-depth} ${rise}Z`, top, shine, .38),
+        path(`M-2-1h${width + 4}v${height * .21}H-2Z`, top),
+        path(`M${width + 2} -1l${depth} ${-rise}v${height * .21}l${-depth} ${rise}Z`, front),
+        path(`M0 ${height * .21}h${width}`, 'none', side, .9, .83),
+        path(`M${center - band * .5} ${height}V-1l${depth} ${-rise}h${band}l${-depth} ${rise}v${height + 1}Z`, ribbon),
+        path(`M${center - band * .35} ${height}V-1l${depth} ${-rise}`, 'none', shine, .8, .67)
+      );
+      for (let i = 0; i < Math.floor(width / 11); i++) {
+        const px = 5 + i * 11;
+        if (Math.abs(px - center) > band * .64) {
+          for (let j = 0; j < Math.floor(height / 10) - 1; j++) {
+            const py = 15 + j * 10;
+            group.append(path(`M${px - 1.3} ${py}h2.6m-1.3-1.3v2.6`, 'none', shine, .55, .37));
+          }
+        }
+      }
+      const knot = center + depth * .57;
+      const k = -rise * .59;
+      group.append(
+        path(`M${knot} ${k}q${-bow * .6} ${bow * .20} ${-bow * .87} ${bow * .47}m${bow * .87} ${-bow * .47}q${bow * .41} ${bow * .43} ${bow * .87} ${bow * .43}`, 'none', ribbon, 2.1),
+        path(`M${knot} ${k}C${knot - bow * 1.5} ${k - bow * 1.23} ${knot - bow * 1.58} ${k + bow * .19} ${knot} ${k}C${knot + bow * 1.44} ${k - bow * 1.26} ${knot + bow * 1.50} ${k + bow * .18} ${knot} ${k}`, 'none', ribbon, 3.5),
+        path(`M${knot} ${k}C${knot - bow * 1.44} ${k - bow * 1.23} ${knot - bow * 1.55} ${k + bow * .21} ${knot} ${k}C${knot + bow * 1.39} ${k - bow * 1.25} ${knot + bow * 1.45} ${k + bow * .08} ${knot} ${k}`, 'none', shine, .85, .81),
+        svg('ellipse', { cx: knot, cy: k, rx: 3, ry: 2, fill: shine })
+      );
+      return group;
+    }
+
+    function paintScene() {
+      const random = seededRandom(251225);
+      byId('pine').replaceChildren(...foliage.slice().reverse().map((tier) => renderBough(...tier, random)));
+      byId('ornaments').append(...ornaments.map((ornament) => renderOrnament(...ornament)));
+      const lights = byId('light-emission');
+      for (const garland of byId('garlands').children) {
+        const length = garland.getTotalLength();
+        const count = Math.round(length / 13);
+        for (let i = 0; i < count; i++) {
+          const dot = garland.getPointAtLength((i + .21 + random() * .57) / count * length);
+          const sparkle = random() < .11;
+          lights.append(renderBulb(dot.x, dot.y + random() * 3.1, (sparkle ? 2.0 : 1.05) + random() * 1.13, random, sparkle));
+        }
+      }
+      for (let i = 0; i < 101; i++) {
+        const y = 144 + random() * 369;
+        const spread = (y - 113) * .52;
+        const x = 330 + (random() * 2 - 1) * spread;
+        if (ornaments.some(([ox, oy, r]) => Math.hypot(ox - x, oy - y) < r + 2)) continue;
+        const sparkle = i % 17 === 0;
+        lights.append(renderBulb(x, y, (sparkle ? 1.8 : .75) + random() * 1.2, random, sparkle));
+      }
+      const sky = byId('sky-dust');
+      for (let i = 0; i < 135; i++) {
+        sky.append(svg('circle', { cx: (20 + random() * 620).toFixed(1), cy: (29 + random() * 548).toFixed(1), r: (.25 + random() ** 2 * 1.48).toFixed(2), opacity: (.14 + random() * .56).toFixed(2) }));
+      }
+      byId('presents').replaceChildren(
+        renderGift(203, 517, 52, 35, 12, 'cream', 9),
+        renderGift(385, 498, 53, 53, 15, 'evergreen', 12),
+        renderGift(249, 499, 74, 60, 17, 'cranberry', 16),
+        renderGift(418, 533, 42, 25, 9, 'cranberry', 8),
+        renderGift(334, 524, 69, 38, 14, 'gold', 12),
+        renderGift(303, 543, 40, 25, 8, 'evergreen', 8)
+      );
+      const snow = byId('snow');
+      for (let i = 0; i < 51; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'flake';
+        const duration = 9 + random() * 17;
+        for (const [property, value] of Object.entries({
+          x: `${(random() * 100).toFixed(1)}%`, size: `${(1 + random() ** 1.9 * 3.0).toFixed(1)}px`,
+          alpha: (.15 + random() * .63).toFixed(2), duration: `${duration.toFixed(1)}s`, delay: `${(-random() * duration).toFixed(1)}s`,
+          drift: `${(15 + random() * 69).toFixed(1)}px`, rest: `${(4 + random() * 95).toFixed(1)}%`
+        })) flake.style.setProperty(`--${property}`, value);
+        snow.append(flake);
+      }
+    }
+
+    const postcard = byId('postcard');
+    const lightsToggle = byId('lights-toggle');
+    const snowToggle = byId('snow-toggle');
+    const lightStatus = byId('light-status');
+    const greeting = byId('greeting');
+    lightsToggle.addEventListener('click', () => {
+      const enabled = postcard.dataset.lit !== 'true';
+      postcard.dataset.lit = enabled;
+      lightsToggle.setAttribute('aria-pressed', enabled);
+      lightStatus.dataset.lit = enabled;
+      lightStatus.textContent = enabled ? '灯串已点亮' : '灯串已熄灭';
+    });
+    snowToggle.addEventListener('click', () => {
+      const enabled = postcard.dataset.snow !== 'true';
+      postcard.dataset.snow = enabled;
+      snowToggle.setAttribute('aria-pressed', enabled);
+    });
+    byId('greeting-open').addEventListener('click', () => greeting.showModal());
+    greeting.addEventListener('click', (event) => {
+      if (event.target !== greeting) return;
+      const { left, right, top, bottom } = greeting.getBoundingClientRect();
+      if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) greeting.close();
+    });
+    paintScene();
+  </script>
+</body>
+</html>

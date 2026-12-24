@@ -193,6 +193,12 @@
         <radialGradient id="glow-mint"><stop stop-color="#e5ffd0" stop-opacity=".76"/><stop offset=".34" stop-color="#b6eb9e" stop-opacity=".30"/><stop offset="1" stop-color="#91d38c" stop-opacity="0"/></radialGradient>
         <radialGradient id="star-glow"><stop stop-color="#fff5bc" stop-opacity=".97"/><stop offset=".24" stop-color="#f9cf7a" stop-opacity=".46"/><stop offset=".57" stop-color="#eeb258" stop-opacity=".15"/><stop offset="1" stop-color="#eeb258" stop-opacity="0"/></radialGradient>
         <linearGradient id="star-gold" x2=".82" y2="1"><stop stop-color="#fff9cf"/><stop offset=".48" stop-color="#f3cb7e"/><stop offset="1" stop-color="#b9803f"/></linearGradient>
+        <linearGradient id="red-coat" x2=".85" y2="1"><stop stop-color="#bb6257"/><stop offset=".52" stop-color="#91423f"/><stop offset="1" stop-color="#57272a"/></linearGradient>
+        <linearGradient id="fur-cream" x2=".3" y2="1"><stop stop-color="#fff9eb"/><stop offset=".62" stop-color="#eae0c8"/><stop offset="1" stop-color="#ada58f"/></linearGradient>
+        <linearGradient id="boot-dark" x2=".4" y2="1"><stop stop-color="#403c35"/><stop offset="1" stop-color="#1b1916"/></linearGradient>
+        <linearGradient id="gold-metal" x2=".8" y2="1"><stop stop-color="#ffe7ac"/><stop offset=".5" stop-color="#d3a95a"/><stop offset="1" stop-color="#8b6832"/></linearGradient>
+        <linearGradient id="scarf-red" x2=".8" y2="1"><stop stop-color="#b2544c"/><stop offset=".6" stop-color="#8e4140"/><stop offset="1" stop-color="#5e2a2c"/></linearGradient>
+        <radialGradient id="face-warm" cx="38%" cy="30%" r="75%"><stop stop-color="#f6dfc1"/><stop offset=".62" stop-color="#e6c7a5"/><stop offset="1" stop-color="#bd9375"/></radialGradient>
         <path id="far-pine" d="M0 0 8 23 5 22 17 41 12 40 23 56 16 55 28 70 3 69 3 77-3 77-3 69-28 70-16 55-23 56-12 40-17 41-5 22-8 23Z"/>
         <path id="sky-spark" d="M0-8C.6-2.6 2.7-.6 8 0 2.7.6.6 2.6 0 8-.6 2.6-2.7.6-8 0-2.7-.6-.6-2.6 0-8Z"/>
       </defs>
@@ -483,22 +489,31 @@
 
     function renderSnowman() {
       const group = svg('g', { class: 'companion', id: 'snowman', role: 'button', tabindex: '0', 'aria-label': '和雪人打个招呼' });
-      const line = (d, stroke, sw, opacity = 1) => svg('path', { d, fill: 'none', stroke, 'stroke-width': sw, opacity, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      const path = (d, fill, stroke = 'none', sw = 1, opacity = 1) => svg('path', { d, fill, stroke, 'stroke-width': sw, opacity, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
       group.append(
-        svg('rect', { x: 83, y: 500, width: 118, height: 90, fill: 'transparent', 'pointer-events': 'all' }),
-        svg('ellipse', { cx: 143, cy: 586, rx: 31, ry: 5, fill: '#06120d', opacity: .48 }),
-        line('M116 552 92 539m0 0-9-6m9 6-3-11M170 552l22-13m0 0 8-5m-8 5 2-11', '#6b5336', 1.8, .9),
-        svg('circle', { cx: 143, cy: 561, r: 24, fill: 'url(#snow-shade)' }),
-        svg('circle', { cx: 143, cy: 532, r: 17, fill: 'url(#snow-shade)' }),
-        svg('ellipse', { cx: 136, cy: 525, rx: 6, ry: 3.4, fill: '#fffbe9', opacity: .48, transform: 'rotate(-25 136 525)' }),
-        svg('path', { d: 'M127 546q16 7 32 0l-2 8q-14 6-28 0Z', fill: '#8e4140' }),
-        svg('path', { d: 'M153 552q10 8 6 21l-9-3q4-11-3-17Z', fill: '#743535' }),
-        svg('path', { d: 'M143 529l11 3-11 3Z', fill: '#d39a5a' }),
-        svg('circle', { cx: 137, cy: 527, r: 1.25, fill: '#2c2b26' }),
-        svg('circle', { cx: 149, cy: 527, r: 1.25, fill: '#2c2b26' }),
-        svg('circle', { cx: 143, cy: 557, r: 1.6, fill: '#4a463c' }),
-        svg('circle', { cx: 143, cy: 567, r: 1.6, fill: '#4a463c' }),
-        svg('ellipse', { cx: 133, cy: 552, rx: 7, ry: 10, fill: '#ffe9b0', opacity: .13, transform: 'rotate(-25 133 552)' })
+        svg('rect', { x: 83, y: 492, width: 118, height: 100, fill: 'transparent', 'pointer-events': 'all' }),
+        svg('ellipse', { cx: 143, cy: 586, rx: 33, ry: 6, fill: '#06120d', opacity: .5 }),
+        path('M116 552 91 537m0 0-10-6m10 6-4-11m4 11 2-12M170 552l24-14m0 0 9-5m-9 5 2-12m-2 12 8-3', 'none', '#6b5336', 1.7, .92),
+        svg('circle', { cx: 143, cy: 561, r: 25, fill: 'url(#snow-shade)' }),
+        svg('ellipse', { cx: 143, cy: 574, rx: 21, ry: 9, fill: '#82968d', opacity: .16 }),
+        svg('circle', { cx: 143, cy: 532, r: 17.5, fill: 'url(#snow-shade)' }),
+        svg('ellipse', { cx: 136, cy: 525, rx: 6.5, ry: 3.6, fill: '#fffbe9', opacity: .55, transform: 'rotate(-25 136 525)' }),
+        svg('ellipse', { cx: 158, cy: 537, rx: 7, ry: 9, fill: '#ffe9b0', opacity: .12, transform: 'rotate(22 158 537)' }),
+        path('M125 546q18 8 36 0l-2 9q-16 7-32 0Z', 'url(#scarf-red)'),
+        path('M127 549q16 6 32 0M127 553q16 6 32 0', 'none', '#d9a08b', .7, .55),
+        path('M155 553q11 8 7 22l-10-3q4-12-3-18Z', 'url(#scarf-red)'),
+        path('M152 573l-4 3 6 2', 'none', '#d9a08b', .8, .7),
+        path('M143 529l12 3-12 3Z', '#d99a58'),
+        path('M143 529l12 3-6 1Z', '#f0bd82', 'none', 1, .8),
+        svg('circle', { cx: 137, cy: 526, r: 1.35, fill: '#2c2b26' }),
+        svg('circle', { cx: 149, cy: 526, r: 1.35, fill: '#2c2b26' }),
+        path('M137 534q6 5 12 0', 'none', '#4c453b', .9, .85),
+        svg('circle', { cx: 143, cy: 557, r: 1.7, fill: '#4a463c' }),
+        svg('circle', { cx: 143, cy: 567, r: 1.7, fill: '#4a463c' }),
+        path('M126 516h34l-2-12q-15-5-30 0Z', '#1d4436'),
+        path('M124 516h38v3h-38Z', '#1a3a2e'),
+        path('M128 508h30', 'none', '#d8b876', 1.6, .9),
+        svg('ellipse', { cx: 133, cy: 552, rx: 7, ry: 10, fill: '#ffe9b0', opacity: .11, transform: 'rotate(-25 133 552)' })
       );
       return group;
     }
@@ -507,36 +522,98 @@
       const group = svg('g', { class: 'companion', id: 'santa', role: 'button', tabindex: '0', 'aria-label': '和圣诞老人打个招呼' });
       const path = (d, fill, stroke = 'none', sw = 1, opacity = 1) => svg('path', { d, fill, stroke, 'stroke-width': sw, opacity, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
       group.append(
-        svg('rect', { x: 488, y: 490, width: 86, height: 100, fill: 'transparent', 'pointer-events': 'all' }),
-        svg('ellipse', { cx: 522, cy: 586, rx: 29, ry: 5, fill: '#06120d', opacity: .48 }),
-        path('M494 560q-12-16 2-24t20 8l3 18Z', '#3f5542'),
-        path('M498 538q9-5 16 0', 'none', '#bba87c', 1.3, .85),
-        path('M507 574h12v9h-13Zm25 0h12l1 9h-13Z', '#2c2a25'),
-        path('M507 535q15-7 30 0l5 40q-20 7-40 0Z', '#91423f'),
-        path('M503 574q19 8 39 0l1 5q-20 8-41 0Z', '#eae3d0'),
-        path('M504 560q18 6 36 0l1 7q-19 7-38 0Z', '#2f2b26'),
-        svg('rect', { x: 518, y: 560, width: 8, height: 6, rx: 1, fill: '#d9b36c' }),
-        path('M520 536v38', 'none', '#eae3d0', 2.4, .9),
-        path('M508 540l-9 8', 'none', '#91423f', 7),
-        svg('circle', { cx: 498, cy: 549, r: 4, fill: '#eae3d0' }),
-        path('M537 540l12 9', 'none', '#91423f', 7),
-        svg('circle', { cx: 550, cy: 550, r: 4, fill: '#eae3d0' }),
+        svg('rect', { x: 486, y: 486, width: 90, height: 104, fill: 'transparent', 'pointer-events': 'all' }),
+        svg('ellipse', { cx: 523, cy: 586, rx: 31, ry: 6, fill: '#06120d', opacity: .5 }),
+        path('M493 559q-13-17 2-25t21 8l3 18Z', '#41584a'),
+        path('M497 538q9-6 17 0', 'none', '#c4ae7e', 1.3, .9),
+        path('M499 536l-3-7 6 1 2 6', '#a8524c'),
+        path('M507 573h13v10h-14Zm26 0h13l1 10h-14Z', 'url(#boot-dark)'),
+        path('M507 535q16-8 32 0l5 39q-21 8-42 0Z', 'url(#red-coat)'),
+        path('M502 573q21 9 42 0l1 6q-22 9-44 0Z', 'url(#fur-cream)'),
+        path('M521 537v36', 'none', 'url(#fur-cream)', 3.2, .95),
+        path('M504 559q19 7 38 0l1 8q-20 8-40 0Z', '#2e2a25'),
+        svg('rect', { x: 518, y: 560, width: 9, height: 7, rx: 1, fill: 'url(#gold-metal)' }),
+        path('M520 562h5v3h-5Z', '#f5e0aa', 'none', .7, .8),
+        path('M508 540l-9 9', 'none', 'url(#red-coat)', 7),
+        svg('circle', { cx: 498, cy: 550, r: 4.2, fill: 'url(#fur-cream)' }),
+        path('M538 540l12 9', 'none', 'url(#red-coat)', 7),
+        svg('circle', { cx: 551, cy: 550, r: 4.2, fill: 'url(#fur-cream)' }),
         svg('circle', { cx: 557, cy: 568, r: 14, fill: 'url(#glow-gold)', opacity: .7 }),
         path('M550 556v5', 'none', '#c9ae75', 1.1),
         path('M552 561h10v10h-10Z', '#d9aa5c', '#f0d193', .7),
         svg('circle', { cx: 557, cy: 566, r: 2, fill: '#fff2c4' }),
-        svg('circle', { cx: 522, cy: 522, r: 13, fill: '#e8cdb0' }),
-        svg('ellipse', { cx: 514, cy: 526, rx: 2.6, ry: 1.8, fill: '#c9867a', opacity: .55 }),
-        svg('ellipse', { cx: 530, cy: 526, rx: 2.6, ry: 1.8, fill: '#c9867a', opacity: .55 }),
-        svg('circle', { cx: 517, cy: 520, r: 1.3, fill: '#3a322a' }),
-        svg('circle', { cx: 527, cy: 520, r: 1.3, fill: '#3a322a' }),
-        svg('ellipse', { cx: 522, cy: 525, rx: 2.5, ry: 2, fill: '#dc9b83' }),
-        path('M511 526q2 12 11 13t11-13q-3 6-11 6t-11-6Z', '#eee8d6'),
-        path('M516 530q6 4 12 0', 'none', '#d9d2bd', .7, .7),
-        path('M509 513q1-18 13-19q10 1 13 11q-8 4-13 8Z', '#91423f'),
-        path('M508 512q14-5 28 0l-1 5q-13-4-26 1Z', '#eee8d6'),
-        svg('circle', { cx: 535, cy: 495, r: 4, fill: '#eee8d6' })
+        svg('circle', { cx: 522, cy: 521, r: 13, fill: 'url(#face-warm)' }),
+        svg('ellipse', { cx: 513, cy: 525, rx: 3, ry: 2, fill: '#c9867a', opacity: .5 }),
+        svg('ellipse', { cx: 531, cy: 525, rx: 3, ry: 2, fill: '#c9867a', opacity: .5 }),
+        path('M514 519q3-2 6 0m6 0q3-2 6 0', 'none', '#4a3b32', 1.1, .9),
+        svg('ellipse', { cx: 522, cy: 524, rx: 2.8, ry: 2.2, fill: '#d99a83' }),
+        path('M516 527q1 4 5 3m2 0q4 1 5-3', 'none', '#c9c2ae', .8, .75),
+        path('M510 526q1 13 12 14t12-14q-4 8-12 8t-12-8Z', 'url(#fur-cream)'),
+        path('M515 531q7 4 14 0M518 536q4 2 8 0', 'none', '#c9c1aa', .7, .6),
+        path('M509 512q1-19 13-21q11 1 15 12q-9 4-15 9Z', 'url(#red-coat)'),
+        path('M508 511q15-5 29 0l-1 6q-14-4-27 1Z', 'url(#fur-cream)'),
+        svg('circle', { cx: 537, cy: 491, r: 4.4, fill: 'url(#fur-cream)' })
       );
+      return group;
+    }
+
+    function renderBrandCharm(x, y, kind, tilt) {
+      const group = svg('g', { transform: `translate(${x} ${y}) rotate(${tilt || 0})` });
+      const path = (d, fill, stroke = 'none', sw = 1, opacity = 1) => svg('path', { d, fill, stroke, 'stroke-width': sw, opacity, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+      const text = (content, ty, size, fill) => {
+        const label = svg('text', { x: 0, y: ty, fill, 'font-size': size, 'letter-spacing': '.3', 'font-family': 'Georgia, serif', 'text-anchor': 'middle' });
+        label.textContent = content;
+        group.append(label);
+      };
+      group.append(
+        svg('circle', { cx: 0, cy: -20, r: 1.5, fill: '#e8cd8f' }),
+        path('M0 -20v9', 'none', '#d9b475', .9, .9)
+      );
+      if (kind === 'lamer') {
+        group.append(
+          svg('ellipse', { cx: 0, cy: 13, rx: 11, ry: 2.4, fill: '#06120d', opacity: .3 }),
+          path('M-9 0h18v12H-9Z', '#0f3b34', '#d9bf83', .6),
+          path('M-9 0l4 -3h18l-4 3Z', '#175045'),
+          path('M-2 0h4v12h-4Z', '#eae2cd'),
+          path('M-9 5h18', 'none', '#eae2cd', 1.6, .85)
+        );
+        text('LM', 10, 3.6, '#e2cd96');
+      } else if (kind === 'hr') {
+        group.append(
+          svg('ellipse', { cx: 0, cy: 14, rx: 8, ry: 2.4, fill: '#06120d', opacity: .3 }),
+          path('M-6 0h12v13q-6 3-12 0Z', '#12483c', '#9cc0a7', .5),
+          path('M-6 4h12', 'none', '#d8b46f', 1.2, .9),
+          svg('rect', { x: -6, y: -4, width: 12, height: 4, rx: .6, fill: 'url(#gold-metal)' })
+        );
+        text('HR', 10, 4.2, '#f3e3bd');
+      } else if (kind === 'skii') {
+        group.append(
+          svg('ellipse', { cx: 0, cy: 15, rx: 8, ry: 2.4, fill: '#06120d', opacity: .3 }),
+          path('M-6 0h12v14q-6 2-12 0Z', '#eee7dc', '#c8c3b8', .5),
+          path('M-6 6h12v5H-6Z', '#a8333b'),
+          svg('rect', { x: -5, y: -4, width: 10, height: 4, rx: .5, fill: '#c9c6c0' })
+        );
+        text('SK-II', 9.6, 3.1, '#fff3e2');
+      } else if (kind === 'brown') {
+        group.append(
+          svg('ellipse', { cx: 0, cy: 14, rx: 7, ry: 2.4, fill: '#06120d', opacity: .3 }),
+          path('M-5 0h10v13q-5 2-10 0Z', '#5b3a24', '#c49a63', .5),
+          path('M-5 6h10', 'none', '#e6c98f', 1, .75),
+          svg('rect', { x: -4, y: -5, width: 8, height: 5, rx: .5, fill: '#2f2a22' }),
+          svg('circle', { cx: 0, cy: -6, r: 1.4, fill: '#d9b475' })
+        );
+      } else {
+        const papers = { cranberry: ['#8c3b3c', '#e6c98f'], midnight: ['#253b4b', '#d8c79c'], gold: ['#b28c50', '#8c3a44'] };
+        const [front, ribbon] = papers[kind] || papers.cranberry;
+        group.append(
+          svg('ellipse', { cx: 0, cy: 13, rx: 10, ry: 2.4, fill: '#06120d', opacity: .3 }),
+          path('M-8 0h16v12H-8Z', front, '#d8bf90', .55),
+          path('M-8 0l4 -3h16l-4 3Z', front, '#f0dbae', .5),
+          path('M-1.8 0h3.6v12h-3.6Z', ribbon),
+          path('M-8 5h16', 'none', ribbon, 1.7, .9),
+          path('M0 -3l-4-3v4l4-1Zm0 0 4-3v4l-4-1Z', ribbon)
+        );
+      }
       return group;
     }
 
@@ -566,17 +643,18 @@
       for (let i = 0; i < 190; i++) {
         sky.append(svg('circle', { cx: (20 + random() * 1560).toFixed(1), cy: (24 + random() * 700).toFixed(1), r: (.25 + random() ** 2 * 1.48).toFixed(2), opacity: (.12 + random() * .5).toFixed(2) }));
       }
+      const charms = [
+        [205, 300, 'lamer', -8], [432, 278, 'hr', 9], [188, 362, 'skii', -6],
+        [455, 392, 'midnight', 7], [243, 424, 'cranberry', -9], [402, 466, 'gold', 6],
+        [170, 482, 'brown', -7], [490, 470, 'lamer', 8], [286, 238, 'skii', 5],
+        [372, 190, 'midnight', -5], [338, 330, 'hr', 6]
+      ];
       byId('presents').replaceChildren(
-        renderGift(205, 505, 38, 30, 8, 'midnight', 5),
-        renderGift(246, 498, 42, 38, 10, 'cream', 6),
-        renderGift(292, 502, 36, 34, 9, 'gold', 5),
-        renderGift(332, 494, 46, 44, 11, 'cranberry', 6),
-        renderGift(382, 500, 42, 38, 10, 'evergreen', 6),
+        ...charms.map((charm) => renderBrandCharm(...charm)),
         renderLaMer(228, 532),
         renderGift(315, 532, 56, 34, 12, 'cranberry', 7),
         renderGift(374, 540, 44, 26, 9, 'gold', 6),
-        renderGift(420, 528, 48, 38, 10, 'midnight', 6),
-        renderGift(300, 552, 34, 18, 7, 'cream', 5)
+        renderGift(420, 528, 48, 38, 10, 'midnight', 6)
       );
       byId('companions').append(renderSnowman(), renderSanta());
       const layers = [
@@ -699,18 +777,18 @@
     let audioContext = null;
     let soundOn = false;
     let musicTimer = 0;
-    let melodyIndex = 0;
-    let beatCountdown = 0;
     let masterGain = null;
-    const beatMs = 300;
-    const melody = [
-      [64,1],[64,1],[64,2],
-      [64,1],[64,1],[64,2],
-      [64,1],[67,1],[60,1],[62,1],[64,4],
-      [65,1],[65,1],[65,1],[65,1],
-      [65,1],[64,1],[64,1],[64,1],
-      [64,1],[62,1],[62,1],[64,1],
-      [62,2],[67,2],[0,2]
+    let step = 0;
+    const beatMs = 480;
+    const progression = [
+      [48, [60, 64, 67, 71]],
+      [45, [57, 60, 64, 67]],
+      [41, [53, 57, 60, 64]],
+      [43, [55, 59, 62, 65]],
+      [48, [60, 64, 67, 71]],
+      [45, [57, 60, 64, 67]],
+      [50, [53, 57, 60, 65]],
+      [43, [55, 59, 62, 67]]
     ];
     function buildAudio() {
       const ac = audioContext;
@@ -718,32 +796,31 @@
       masterGain.gain.value = 0;
       masterGain.connect(ac.destination);
       const delay = ac.createDelay(1);
-      delay.delayTime.value = .23;
+      delay.delayTime.value = .31;
       const feedback = ac.createGain();
-      feedback.gain.value = .2;
+      feedback.gain.value = .24;
       const wet = ac.createGain();
-      wet.gain.value = .26;
+      wet.gain.value = .32;
       masterGain.connect(delay);
       delay.connect(feedback);
       feedback.connect(delay);
       delay.connect(wet);
       wet.connect(ac.destination);
     }
-    function playNote(midi, when, beats) {
-      if (!midi) return;
+    function playNote(midi, when, beats, amp = 1) {
       const frequency = 440 * 2 ** ((midi - 69) / 12);
-      const length = Math.min(beats * beatMs / 1000 * 1.55, 2.2);
+      const length = Math.min(beats * beatMs / 1000 * 1.5, 3.2);
       const envelope = audioContext.createGain();
       envelope.gain.setValueAtTime(.0001, when);
-      envelope.gain.exponentialRampToValueAtTime(.09, when + .012);
+      envelope.gain.exponentialRampToValueAtTime(.085 * amp, when + .02);
       envelope.gain.exponentialRampToValueAtTime(.0001, when + length);
       envelope.connect(masterGain);
-      for (const [mult, amp] of [[1, 1], [2, .34], [3, .13], [4.16, .06]]) {
+      for (const [mult, level] of [[1, 1], [2, .28], [3, .1], [4.98, .05]]) {
         const osc = audioContext.createOscillator();
         osc.type = 'sine';
         osc.frequency.value = frequency * mult;
         const partial = audioContext.createGain();
-        partial.gain.value = amp;
+        partial.gain.value = level;
         osc.connect(partial).connect(envelope);
         osc.start(when);
         osc.stop(when + length + .05);
@@ -751,22 +828,20 @@
     }
     function tick() {
       if (!soundOn) return;
-      if (beatCountdown <= 0) {
-        const [midi, beats] = melody[melodyIndex % melody.length];
-        if (midi) {
-          playNote(midi, audioContext.currentTime + .01, beats);
-          stage.classList.add('beat');
-          setTimeout(() => stage.classList.remove('beat'), 190);
-        }
-        beatCountdown = beats;
-        melodyIndex++;
+      const [bass, chord] = progression[Math.floor(step / 4) % progression.length];
+      const pos = step % 4;
+      if (pos === 0) {
+        playNote(bass - 12, audioContext.currentTime + .01, 4, .55);
+        stage.classList.add('beat');
+        setTimeout(() => stage.classList.remove('beat'), 240);
       }
-      beatCountdown--;
+      playNote(chord[pos] + 12, audioContext.currentTime + .01, 1.8, pos === 0 ? 1 : .82);
+      step++;
     }
     const soundToggle = byId('sound-toggle');
     function syncSoundToggle() {
       soundToggle.setAttribute('aria-pressed', soundOn);
-      soundToggle.setAttribute('aria-label', soundOn ? '关闭圣诞音乐' : '开启圣诞音乐');
+      soundToggle.setAttribute('aria-label', soundOn ? '关闭氛围音乐' : '开启氛围音乐');
     }
     async function setSound(enabled) {
       if (soundOn === enabled) return;
@@ -777,9 +852,8 @@
           audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
           await audioContext.resume();
           if (!masterGain) buildAudio();
-          masterGain.gain.setTargetAtTime(.5, audioContext.currentTime, .05);
-          melodyIndex = 0;
-          beatCountdown = 0;
+          masterGain.gain.setTargetAtTime(.42, audioContext.currentTime, .06);
+          step = 0;
           tick();
           musicTimer = setInterval(tick, beatMs);
         } catch (error) {

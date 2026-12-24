@@ -99,6 +99,52 @@
       62% { transform: translate(calc(var(--sx) * -.3), calc(var(--sy) * -.35)) rotate(calc(var(--sr) * -.4)); }
       100% { transform: translate(0, 0) rotate(0deg); }
     }
+    .shockwave {
+      position: absolute; z-index: 8; width: 0; height: 0;
+      border: 1px solid #ffe0a0; border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 22px #ffd58a55, inset 0 0 22px #ffd58a33;
+      pointer-events: none;
+      animation: shock .8s ease-out forwards;
+    }
+    @keyframes shock { from { width: 0; height: 0; opacity: .9; } to { width: 240px; height: 240px; opacity: 0; } }
+    .tip-entry {
+      position: absolute; z-index: 11; right: clamp(20px, 4.4vw, 72px); bottom: clamp(16px, 3.2vh, 34px);
+      width: 40px; height: 40px; display: grid; place-items: center;
+      color: #dfd0ab73; border: 0; background: transparent; cursor: pointer;
+      transition: color .25s, transform .25s;
+    }
+    .tip-entry .icon { width: 17px; height: 17px; }
+    .tip-card {
+      position: fixed; width: min(calc(100% - 36px), 420px); max-height: calc(100% - 36px); margin: auto;
+      border: 1px solid #d8b87d80; border-radius: 12px;
+      padding: 32px clamp(20px, 5vw, 38px);
+      color: var(--ivory); text-align: center;
+      background: radial-gradient(ellipse at 50% 0%, #345342, #122a21 74%);
+      box-shadow: 0 24px 80px #010906bd, inset 0 0 0 8px #e4c78e0c;
+    }
+    .tip-card[open] { animation: arrive .3s ease-out; }
+    .tip-card::backdrop { background: #050e0ad4; backdrop-filter: blur(6px); }
+    @keyframes arrive { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+    .tip-emblem { width: 54px; height: 54px; display: grid; place-items: center; margin: 0 auto; border: 1px solid #e9cf9373; border-radius: 50%; color: var(--gold); background: #e9cf9314; }
+    .tip-emblem .icon { width: 26px; height: 26px; }
+    .tip-kicker { margin: 15px 0 10px; color: var(--gold); font-size: 9px; font-weight: 600; letter-spacing: .22em; }
+    .tip-card h2 { margin: 0; font: 700 clamp(26px, 6vw, 36px)/1.25 var(--serif); color: var(--gold); letter-spacing: -.04em; }
+    .tip-copy { margin: 14px 0 0; color: var(--muted, #bcc4b2); font-size: 13px; line-height: 1.9; }
+    .amounts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 20px 0 16px; }
+    .amounts button, .amounts .custom {
+      min-height: 40px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid #e8cd8f4d; border-radius: 20px;
+      color: #e8d8b2; background: #e8cd8f0d; font-size: 13px; cursor: pointer;
+      transition: color .2s, background-color .2s, border-color .2s;
+    }
+    .amounts button[aria-pressed='true'] { color: #212417; background: #eccc8d; border-color: #f1d49a; }
+    .amounts .custom { gap: 3px; cursor: text; }
+    .amounts .custom input { width: 54px; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; }
+    .tip-account { margin: 0 0 18px; font: italic 15px/1.6 Georgia, serif; letter-spacing: .05em; color: #f0d9a5; user-select: all; }
+    .tip-copy-button { min-height: 46px; padding: 0 20px; border: 1px solid #f1d49a; border-radius: 5px; color: #212417; background: #eccc8d; font-size: 13px; font-weight: 600; letter-spacing: .1em; cursor: pointer; }
+    .tip-hint { min-height: 18px; margin: 12px 0 0; color: var(--faint, #9fae9c); font-size: 11px; letter-spacing: .06em; }
+    .tip-close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; display: grid; place-items: center; color: var(--ivory); border: 1px solid transparent; border-radius: 50%; background: transparent; cursor: pointer; }
     .hud { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
     .hud > * { pointer-events: auto; }
     .hud-top, .hud-bottom {
@@ -164,6 +210,7 @@
     }
     @media (max-width: 420px) {
       .control { width: 36px; }
+      .tip-entry { right: 18px; bottom: 16px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
@@ -171,6 +218,7 @@
       .flake { opacity: var(--alpha); transform: translateY(var(--rest)); }
       .enter .icon { opacity: 1; }
       .wish, .starfield span { display: none; }
+      .shockwave { animation: none !important; width: 150px; height: 150px; opacity: .22; }
       button:active, .control:hover { transform: none; }
     }
   </style>
@@ -185,6 +233,11 @@
     </symbol>
     <symbol id="icon-sound" viewBox="0 0 24 24">
       <path d="M4 9.5h3.4L12 5.4v13.2L7.4 14.5H4Zm12-1.4a5.4 5.4 0 0 1 0 7.8m2.6-10.5a9 9 0 0 1 0 13.2" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="icon-apple" viewBox="0 0 24 24">
+      <path d="M12 7c-3-2-7-1-8 3-1 4 2 9 5 9 1 0 2-.6 3-.6s2 .6 3 .6c3 0 6-5 5-9-1-4-5-5-8-3Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M12 7c0-2 1-4 3-5M12 7c-1-2-2-3-4-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
     </symbol>
     <symbol id="icon-expand" viewBox="0 0 24 24">
       <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -293,6 +346,7 @@
       </header>
 
       <footer class="hud-bottom"><time datetime="12-24">12.24</time></footer>
+      <button class="tip-entry" id="tip-open" type="button" aria-label="请作者吃苹果" title="请作者吃苹果" aria-haspopup="dialog" aria-controls="tip-card"><svg class="icon" aria-hidden="true"><use href="#icon-apple"/></svg></button>
     </div>
 
     <button class="enter" id="enter" type="button" aria-label="轻触屏幕，点亮这一夜">
@@ -300,6 +354,25 @@
       <span class="enter-title">轻触点亮</span>
     </button>
   </main>
+
+  <dialog class="tip-card" id="tip-card" aria-labelledby="tip-title">
+    <form method="dialog">
+      <button class="tip-close" type="submit" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      <span class="tip-emblem" aria-hidden="true"><svg class="icon"><use href="#icon-apple"/></svg></span>
+      <p class="tip-kicker" lang="en">A LITTLE THANK YOU</p>
+      <h2 id="tip-title">请作者吃苹果</h2>
+      <p class="tip-copy">如果这一夜的光还不错，<br>可以请作者吃个苹果。</p>
+      <div class="amounts" role="group" aria-label="选择金额">
+        <button type="button" data-amount="0.1" aria-pressed="false">¥0.1</button>
+        <button type="button" data-amount="1" aria-pressed="true">¥1</button>
+        <button type="button" data-amount="5.2" aria-pressed="false">¥5.2</button>
+        <label class="custom">¥<input id="custom-amount" type="number" min="0.01" step="0.01" placeholder="任意" aria-label="任意金额"></label>
+      </div>
+      <p class="tip-account">支付宝 · 627103027@qq.com</p>
+      <button class="tip-copy-button" id="copy-account" type="button">复制账号去转账</button>
+      <p class="tip-hint" id="tip-hint" role="status"></p>
+    </form>
+  </dialog>
 
   <script>
     const byId = (id) => document.getElementById(id);
@@ -951,6 +1024,7 @@
       presents.classList.add('scatter');
     }
     function bigBang(x, y) {
+      shockwave(x, y);
       if (reducedMotion.matches) return;
       const { width, height } = stage.getBoundingClientRect();
       burst(x, y, 1.8);
@@ -972,11 +1046,25 @@
       setTimeout(releaseWish, 1900);
     }
     byId('enter').addEventListener('click', lightUp);
-    stage.addEventListener('click', (event) => {
+    function shockwave(x, y) {
+      const ring = document.createElement('span');
+      ring.className = 'shockwave';
+      ring.style.left = `${x}px`;
+      ring.style.top = `${y}px`;
+      stage.append(ring);
+      setTimeout(() => ring.remove(), 900);
+    }
+    let lastBang = 0;
+    function handleTap(event) {
       if (stage.dataset.phase !== 'lit' || event.target.closest('button, .companion')) return;
-      const { left, top } = stage.getBoundingClientRect();
-      bigBang(event.clientX - left, event.clientY - top);
-    });
+      const now = Date.now();
+      if (now - lastBang < 280) return;
+      lastBang = now;
+      const box = stage.getBoundingClientRect();
+      bigBang((event.clientX || 0) - box.left, (event.clientY || 0) - box.top);
+    }
+    stage.addEventListener('pointerdown', handleTap);
+    stage.addEventListener('click', handleTap);
 
     function greet(companion) {
       companion.classList.remove('tap');
@@ -1001,6 +1089,43 @@
       if (!companion) return;
       event.preventDefault();
       greet(companion);
+    });
+
+    const tipCard = byId('tip-card');
+    const tipHint = byId('tip-hint');
+    const customAmount = byId('custom-amount');
+    let tipAmount = '1';
+    function selectAmount(value, active) {
+      tipAmount = value;
+      for (const button of tipCard.querySelectorAll('[data-amount]')) button.setAttribute('aria-pressed', button === active ? 'true' : 'false');
+    }
+    byId('tip-open').addEventListener('click', () => { tipHint.textContent = ''; tipCard.showModal(); });
+    for (const button of tipCard.querySelectorAll('[data-amount]')) {
+      button.addEventListener('click', () => { customAmount.value = ''; selectAmount(button.dataset.amount, button); });
+    }
+    customAmount.addEventListener('input', () => {
+      const value = Number(customAmount.value);
+      if (value > 0) selectAmount(value.toFixed(2).replace(/\.00$/, ''), null);
+    });
+    byId('copy-account').addEventListener('click', async () => {
+      const account = '627103027@qq.com';
+      let copied = false;
+      try { await navigator.clipboard.writeText(account); copied = true; } catch (error) {}
+      if (!copied) {
+        const field = document.createElement('textarea');
+        field.value = account;
+        field.style.cssText = 'position:fixed;opacity:0;';
+        document.body.append(field);
+        field.select();
+        try { copied = document.execCommand('copy'); } catch (error) {}
+        field.remove();
+      }
+      tipHint.textContent = copied ? `账号已复制 · 打开支付宝转 ¥${tipAmount}` : `支付宝账号 ${account} · 长按上方账号复制`;
+    });
+    tipCard.addEventListener('click', (event) => {
+      if (event.target !== tipCard) return;
+      const { left, right, top, bottom } = tipCard.getBoundingClientRect();
+      if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) tipCard.close();
     });
 
     let typed = '';
